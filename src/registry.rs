@@ -283,7 +283,7 @@ impl ProcessRegistry {
         self.remove(id);
     }
 
-    /// Build a snapshot of process info for all processes (for `clankers ps`).
+    /// Build a snapshot of process info for all registered processes.
     pub fn process_tree(&self) -> Vec<ProcessInfo> {
         self.inner
             .processes

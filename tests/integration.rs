@@ -1,4 +1,4 @@
-//! Integration tests for clankers-actor.
+//! Integration tests for clanker-actor.
 //!
 //! Tests actor spawning, linking, monitoring, supervision, and cascading
 //! shutdown over the registry — exercising the full lifecycle.
@@ -8,12 +8,12 @@ use std::sync::atomic::AtomicU32;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
-use clankers_actor::process::DeathReason;
-use clankers_actor::registry::ProcessRegistry;
-use clankers_actor::signal::Signal;
-use clankers_actor::supervisor::Supervisor;
-use clankers_actor::supervisor::SupervisorConfig;
-use clankers_actor::supervisor::SupervisorStrategy;
+use clanker_actor::process::DeathReason;
+use clanker_actor::registry::ProcessRegistry;
+use clanker_actor::signal::Signal;
+use clanker_actor::supervisor::Supervisor;
+use clanker_actor::supervisor::SupervisorConfig;
+use clanker_actor::supervisor::SupervisorStrategy;
 use tokio::sync::mpsc;
 
 // ── Multi-level process tree ────────────────────────────────

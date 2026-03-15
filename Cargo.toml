@@ -1,11 +1,30 @@
 [package]
-name = "clankers-actor"
+name = "clanker-actor"
 version = "0.1.0"
-edition.workspace = true
-license.workspace = true
-description = "Lightweight native actor primitives for agent process trees"
+edition = "2024"
+license = "MIT"
+description = "Erlang-style actor primitives on tokio — process registry, linking, monitors, and supervision"
+keywords = ["actor", "erlang", "tokio", "supervision", "process"]
+categories = ["concurrency", "asynchronous"]
+repository = "https://github.com/brittonr/clanker-actor"
 
 [dependencies]
-tokio = { workspace = true }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
 dashmap = "6"
-tracing = { workspace = true }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+doc_markdown = "allow"
+similar_names = "allow"
+duration_suboptimal_units = "allow"
+missing_fields_in_debug = "allow"
+needless_pass_by_value = "allow"
+unchecked_time_subtraction = "allow"
